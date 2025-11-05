@@ -1,0 +1,5 @@
+_pycache_/
+aethermed.db
+*.png
+*.exe
+paddle_env/

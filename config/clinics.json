@@ -1,0 +1,74 @@
+{
+    "clinics": [
+        {
+            "clinic_id": "clinic_1",
+            "name": "Sunrise Health",
+            "qr_code": "qr/clinic_1.png",
+            "contact": "+911234567890",
+            "qr_path": "frontend/qrcodes/clinic_1.png"
+        },
+        {
+            "clinic_id": "clinic_2",
+            "name": "Greenfield Clinic",
+            "qr_code": "qr/clinic_2.png",
+            "contact": "+911234567891",
+            "qr_path": "frontend/qrcodes/clinic_2.png"
+        },
+        {
+            "clinic_id": "clinic_3",
+            "name": "CarePlus Center",
+            "qr_code": "qr/clinic_3.png",
+            "contact": "+911234567892",
+            "qr_path": "frontend/qrcodes/clinic_3.png"
+        },
+        {
+            "clinic_id": "clinic_4",
+            "name": "Healthy Life Clinic",
+            "qr_code": "qr/clinic_4.png",
+            "contact": "+911234567893",
+            "qr_path": "frontend/qrcodes/clinic_4.png"
+        },
+        {
+            "clinic_id": "clinic_5",
+            "name": "CityMed",
+            "qr_code": "qr/clinic_5.png",
+            "contact": "+911234567894",
+            "qr_path": "frontend/qrcodes/clinic_5.png"
+        },
+        {
+            "clinic_id": "clinic_6",
+            "name": "Family Care Clinic",
+            "qr_code": "qr/clinic_6.png",
+            "contact": "+911234567895",
+            "qr_path": "frontend/qrcodes/clinic_6.png"
+        },
+        {
+            "clinic_id": "clinic_7",
+            "name": "Wellness Hub",
+            "qr_code": "qr/clinic_7.png",
+            "contact": "+911234567896",
+            "qr_path": "frontend/qrcodes/clinic_7.png"
+        },
+        {
+            "clinic_id": "clinic_8",
+            "name": "HealthFirst Clinic",
+            "qr_code": "qr/clinic_8.png",
+            "contact": "+911234567897",
+            "qr_path": "frontend/qrcodes/clinic_8.png"
+        },
+        {
+            "clinic_id": "clinic_9",
+            "name": "Prime Care",
+            "qr_code": "qr/clinic_9.png",
+            "contact": "+911234567898",
+            "qr_path": "frontend/qrcodes/clinic_9.png"
+        },
+        {
+            "clinic_id": "clinic_10",
+            "name": "LifeLine Health",
+            "qr_code": "qr/clinic_10.png",
+            "contact": "+911234567899",
+            "qr_path": "frontend/qrcodes/clinic_10.png"
+        }
+    ]
+}

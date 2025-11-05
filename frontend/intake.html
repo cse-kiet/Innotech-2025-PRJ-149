@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patient Intake</title>
+<style>
+    :root {
+        --primary: #4e73df;
+        --secondary: #1cc88a;
+        --bg: #f8f9fc;
+        --card-bg: #ffffff;
+        --text-color: #333;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        background-color: var(--card-bg);
+        padding: 30px 40px;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        width: 100%;
+        max-width: 400px;
+        animation: fadeIn 1s ease;
+    }
+
+    h2 {
+        text-align: center;
+        color: var(--primary);
+        margin-bottom: 25px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 600;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 10px 12px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        transition: 0.3s;
+        font-size: 14px;
+    }
+
+    input:focus, select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 5px rgba(78, 115, 223, 0.3);
+        outline: none;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background-color: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: var(--secondary);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(28, 200, 138, 0.3);
+    }
+
+    button:disabled {
+        background-color: #aaa;
+        cursor: not-allowed;
+    }
+
+    #response {
+        margin-top: 15px;
+        text-align: center;
+        font-weight: 600;
+        min-height: 20px;
+        transition: all 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(-20px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <h2>Patient Intake Form</h2>
+        <form id="intakeForm">
+            <label>Name</label>
+            <input type="text" name="name" required>
+
+            <label>Mobile</label>
+            <input type="tel" name="mobile" pattern="[0-9]{10}" placeholder="10-digit number" required>
+
+            <label>Age</label>
+            <input type="number" name="age" min="0" required>
+
+            <label>Gender</label>
+            <select name="gender" required>
+                <option value="">Select</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+
+            <label>Clinic ID</label>
+            <input type="text" name="clinic_id" required>
+
+            <label>Submit your reports</label>
+            <input type="file" name="reports" multiple required>
+            
+            <button type="submit">Submit</button>
+        </form>
+        <p id="response"></p>
+    </div>
+
+<script>
+const form = document.getElementById("intakeForm");
+const responseBox = document.getElementById("response");
+const fileInput = form.querySelector('input[name="reports"]');
+
+// Show selected file names
+fileInput.addEventListener("change", () => {
+    const files = [...fileInput.files].map(f => f.name).join(", ");
+    responseBox.innerText = files ? `Selected: ${files}` : "";
+    responseBox.style.color = "#4e73df";
+    responseBox.style.opacity = 1;
+});
+
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+    responseBox.style.opacity = 0;
+
+    try {
+        const res = await fetch("http://127.0.0.1:8000/intake", {
+            method: "POST",
+            body: formData
+        });
+
+        if (!res.ok) throw new Error("Network response was not ok");
+
+        const data = await res.json();
+
+        responseBox.innerText = data.message || "Submitted successfully!";
+        responseBox.style.color = "#1cc88a";  // green for success
+        responseBox.style.opacity = 1;
+
+        form.reset();   // ✅ only reset on success
+    } catch (err) {
+        responseBox.innerText = "Error submitting form!";
+        responseBox.style.color = "#e74a3b";  // red for error
+        responseBox.style.opacity = 1;
+        console.error(err);
+    }
+});
+</script>
+
+</body>
+</html>
